@@ -1,0 +1,146 @@
+/* --- Global Styles & Resets --- */
+:root {
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --primary-text-color: #e0e0e0;
+    --secondary-text-color: #a0a0a0;
+    --border-color: #333333;
+    --accent-color: #bb86fc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* --- Main Layout --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.app-header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.app-header h1 {
+    font-weight: 500;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.app-header p {
+    color: var(--secondary-text-color);
+    font-weight: 300;
+}
+
+/* --- Table Styling --- */
+.table-container {
+    overflow-x: auto;
+    /* For mobile responsiveness */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface-color);
+}
+
+th,
+td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    min-width: 120px;
+    transition: background-color 0.3s ease;
+}
+
+th {
+    font-weight: 500;
+    color: var(--secondary-text-color);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+td {
+    font-weight: 400;
+    cursor: text;
+}
+
+td[contenteditable="true"]:focus {
+    background-color: rgba(255, 255, 255, 0.05);
+    outline: 1px solid var(--accent-color);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Footer & Controls --- */
+.app-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#clear-button {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--secondary-text-color);
+    padding: 0.75rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#clear-button:hover {
+    background-color: #b00020;
+    /* A subtle red for destructive action */
+    border-color: #b00020;
+    color: var(--primary-text-color);
+}
+
+.footnote {
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem;
+    }
+
+    th,
+    td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
